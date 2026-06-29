@@ -1,0 +1,199 @@
+/* Maison Jewelry — a field of objects suspended in a lit gallery.
+   No grid of cards: each piece floats at its own depth and rhythm. */
+
+.section {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 50% 12%, #fffdf9 0%, var(--paper) 46%, #f1ece3 100%);
+  padding-block: clamp(90px, 12vw, 190px);
+  overflow: hidden;
+}
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 50% at 50% 40%,
+    rgba(184, 151, 102, 0.06) 0%,
+    rgba(184, 151, 102, 0) 70%
+  );
+}
+
+.head {
+  position: relative;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto clamp(70px, 11vw, 170px);
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--red);
+  display: block;
+  margin-bottom: 26px;
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 8vw, 7rem);
+  line-height: 0.98;
+  margin-bottom: 30px;
+}
+.intro {
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.8;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin: 0 auto;
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+
+/* ── the suspended field ───────────────────────────────────────────────── */
+.field {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(14px, 2vw, 40px);
+  align-items: start;
+}
+
+.cell {
+  margin: 0;
+  position: relative;
+}
+/* asymmetric placement — an organic museum walk, not a grid */
+.cell:nth-child(1) { grid-column: 1 / 6;  grid-row: 1; margin-top: 0; }
+.cell:nth-child(2) { grid-column: 9 / 13; grid-row: 1; margin-top: 24vh; }
+.cell:nth-child(3) { grid-column: 3 / 8;  grid-row: 2; margin-top: 12vh; }
+.cell:nth-child(4) { grid-column: 10 / 13;grid-row: 2; margin-top: 34vh; }
+.cell:nth-child(5) { grid-column: 1 / 5;  grid-row: 3; margin-top: 8vh; }
+.cell:nth-child(6) { grid-column: 6 / 13; grid-row: 3; margin-top: 0; }
+.cell:nth-child(7) { grid-column: 2 / 6;  grid-row: 4; margin-top: 16vh; }
+.cell:nth-child(8) { grid-column: 8 / 13; grid-row: 4; margin-top: 6vh; }
+
+/* parallax owner (GSAP sets translateY here) */
+.float {
+  will-change: transform, opacity, filter;
+}
+
+/* perpetual gentle float (independent transform layer) */
+.bob {
+  animation: bob 8s ease-in-out infinite;
+  will-change: transform;
+}
+.cell:nth-child(2n) .bob { animation-duration: 9.5s; animation-delay: -2s; }
+.cell:nth-child(3n) .bob { animation-duration: 7s;   animation-delay: -4s; }
+.cell:nth-child(4n) .bob { animation-duration: 10.5s; animation-delay: -1s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+/* the object itself — a matted plate floating in light */
+.object {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 50px 90px -50px rgba(29, 28, 28, 0.5),
+    0 16px 36px -28px rgba(29, 28, 28, 0.35);
+  transition: transform 1s var(--ease-lux), box-shadow 1s var(--ease-lux);
+  will-change: transform;
+}
+.cell:hover .object {
+  transform: scale(1.045);
+  box-shadow: 0 70px 120px -50px rgba(29, 28, 28, 0.55),
+    0 24px 50px -30px rgba(29, 28, 28, 0.4);
+}
+.object img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: clamp(14px, 2.4vw, 40px);
+  transition: transform 1.2s var(--ease-lux);
+}
+.cell:hover .object img {
+  transform: scale(1.05);
+}
+/* a faint pool of light gathering on the plate */
+.pool {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    62% 50% at 50% 58%,
+    rgba(184, 151, 102, 0.12) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 1s var(--ease-lux);
+}
+.cell:hover .pool { opacity: 1; }
+
+/* minimal museum label — appears as the piece is approached */
+.label {
+  position: relative;
+  margin-top: 22px;
+  padding-left: 2px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.7s var(--ease-lux), transform 0.7s var(--ease-lux);
+}
+.cell:hover .label {
+  opacity: 1;
+  transform: none;
+}
+.no {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.32em;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.lname {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  line-height: 1.1;
+}
+.lcoll {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* collapse the scattered field into a calm single column on small screens */
+@media (max-width: 860px) {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(50px, 12vw, 110px);
+    align-items: stretch;
+  }
+  .cell,
+  .cell:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 0;
+    width: min(78%, 420px);
+  }
+  .cell:nth-child(2n) { align-self: flex-end; }
+  /* always show labels where there is no hover */
+  .label { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob { animation: none; }
+  .label { opacity: 1; transform: none; }
+}

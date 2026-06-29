@@ -1,0 +1,208 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 900;
+  /* Luxury spacing: the logo and the final nav item should never crowd the
+     viewport edges. A dedicated header inset, wider than the page gutter. */
+  --header-pad-x: clamp(34px, 6.2vw, 140px);
+  padding: clamp(18px, 2.4vw, 30px) var(--header-pad-x);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: clamp(28px, 4vw, 80px);
+  transition: padding 0.6s var(--ease-lux);
+  --hc: #f3efe8; /* current text colour, set by theme */
+  color: var(--hc);
+}
+.header.condensed {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+@media (max-width: 920px) {
+  .header {
+    --header-pad-x: clamp(22px, 6vw, 48px);
+  }
+}
+
+/* the glass pill sits behind the contents and fades in on scroll */
+.glass {
+  position: absolute;
+  inset: 10px var(--header-pad-x);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  border: 1px solid transparent;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-lux), background 0.6s var(--ease-lux),
+    border-color 0.6s var(--ease-lux), backdrop-filter 0.6s var(--ease-lux);
+  pointer-events: none;
+}
+.condensed .glass {
+  opacity: 1;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+.dark.condensed .glass {
+  background: rgba(14, 13, 13, 0.42);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.light.condensed .glass {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(29, 28, 28, 0.1);
+}
+
+.light {
+  --hc: #1d1c1c;
+}
+.dark {
+  --hc: #f3efe8;
+}
+
+.logoLink {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  display: inline-block;
+  width: clamp(108px, 11vw, 150px);
+  clip-path: inset(0 100% 0 0);
+}
+.logo {
+  width: 100%;
+  height: auto;
+  color: var(--hc);
+  transition: color 0.6s var(--ease-lux);
+}
+
+.nav {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  display: flex;
+  gap: clamp(20px, 2.6vw, 46px);
+}
+@media (max-width: 920px) {
+  .nav {
+    display: none;
+  }
+}
+.navItem {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hc);
+  padding-block: 4px;
+  transition: color 0.6s var(--ease-lux);
+}
+.navItem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-lux);
+}
+.navItem:hover::after {
+  transform: scaleX(1);
+}
+
+.right {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.appt {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hc);
+}
+@media (max-width: 920px) {
+  .appt {
+    display: none;
+  }
+}
+
+/* hamburger */
+.burger {
+  display: none;
+  width: 34px;
+  height: 16px;
+  position: relative;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--hc);
+}
+@media (max-width: 920px) {
+  .burger {
+    display: block;
+  }
+}
+.burger span {
+  position: absolute;
+  left: 0;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transition: transform 0.45s var(--ease-lux), opacity 0.3s;
+}
+.burger span:nth-child(1) {
+  top: 2px;
+}
+.burger span:nth-child(2) {
+  bottom: 2px;
+}
+.open span:nth-child(1) {
+  top: 7px;
+  transform: rotate(45deg);
+}
+.open span:nth-child(2) {
+  bottom: 7px;
+  transform: rotate(-45deg);
+}
+
+/* full-screen overlay menu */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  background: #0e0d0d;
+  color: #f3efe8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--gutter);
+  gap: 8px;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease-lux);
+}
+.overlay.shown {
+  clip-path: inset(0 0 0% 0);
+}
+.overlayItem {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  color: #f3efe8;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.overlayItem:hover {
+  color: var(--red);
+}

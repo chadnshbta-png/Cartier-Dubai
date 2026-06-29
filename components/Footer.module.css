@@ -1,0 +1,152 @@
+/* ── Appointment / services ─────────────────────────────────────────────── */
+.appt {
+  position: relative;
+  background: var(--bg);
+  padding-block: clamp(100px, 14vw, 220px);
+}
+.apptHead {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto clamp(60px, 9vw, 120px);
+}
+.k {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--red);
+  display: block;
+  margin-bottom: 26px;
+}
+.apptTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6.5vw, 5.5rem);
+  line-height: 1;
+  margin-bottom: 34px;
+}
+.apptBtn {
+  margin-top: 12px;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 70px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(40px, 5vw, 70px);
+}
+@media (max-width: 760px) {
+  .services {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+.service .sno {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+  display: block;
+}
+.service h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.service p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 36ch;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.footer {
+  background: #0e0d0d;
+  color: #f3efe8;
+  padding-top: clamp(70px, 9vw, 130px);
+}
+.footTop {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: clamp(30px, 5vw, 80px);
+  padding-bottom: clamp(60px, 8vw, 110px);
+  border-bottom: 1px solid rgba(243, 239, 232, 0.14);
+}
+@media (max-width: 760px) {
+  .footTop {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+.footLogo {
+  width: clamp(150px, 16vw, 230px);
+  color: #f3efe8;
+  margin-bottom: 28px;
+}
+.footTagline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  color: rgba(243, 239, 232, 0.8);
+  max-width: 24ch;
+}
+.col h4 {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(243, 239, 232, 0.5);
+  margin-bottom: 24px;
+}
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.col a {
+  font-size: 0.96rem;
+  color: rgba(243, 239, 232, 0.85);
+  position: relative;
+  width: fit-content;
+}
+.col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-lux);
+}
+.col a:hover::after {
+  transform: scaleX(1);
+}
+.footBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 34px;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: rgba(243, 239, 232, 0.5);
+}
+.footBottom .made {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+}

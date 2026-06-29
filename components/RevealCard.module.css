@@ -1,0 +1,168 @@
+.card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  background: transparent;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  transition: transform 0.9s var(--ease-lux), box-shadow 0.9s var(--ease-lux),
+    border-color 0.9s var(--ease-lux);
+}
+.card:hover .frame {
+  transform: translateY(-8px);
+  box-shadow: 0 38px 70px -42px rgba(29, 28, 28, 0.45);
+  border-color: var(--line);
+}
+
+/* lifestyle layer sits beneath, gently zooming (Ken Burns) */
+.reveal {
+  position: absolute;
+  inset: 0;
+}
+.reveal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  transition: transform 1.3s var(--ease-lux);
+}
+.card:hover .reveal img {
+  transform: scale(1);
+}
+
+/* product layer on top, wipes upward to uncover the lifestyle shot */
+.front {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s var(--ease-lux), transform 1s var(--ease-lux),
+    filter 1s var(--ease-lux);
+  will-change: clip-path, transform;
+  background: var(--paper);
+}
+.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-lux);
+}
+.card:hover .front {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.03);
+  filter: brightness(0.96);
+}
+.card:hover .front img {
+  transform: scale(1.06);
+}
+
+/* travelling hairline at the reveal seam */
+.seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 1px;
+  background: var(--red);
+  opacity: 0;
+  transition: top 1s var(--ease-lux), opacity 0.5s var(--ease-lux);
+  pointer-events: none;
+  z-index: 3;
+}
+.card:hover .seam {
+  top: 0;
+  opacity: 0.9;
+}
+
+/* corner index tag */
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.view {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease-lux), transform 0.6s var(--ease-lux);
+}
+.card:hover .view {
+  opacity: 1;
+  transform: none;
+}
+.view .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* caption */
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 18px;
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
+  line-height: 1.15;
+  position: relative;
+}
+.material {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  max-width: 32ch;
+  line-height: 1.5;
+}
+.price {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.underline {
+  display: block;
+  height: 1px;
+  width: 0;
+  background: var(--red);
+  margin-top: 10px;
+  transition: width 0.7s var(--ease-lux);
+}
+.card:hover .underline {
+  width: 46px;
+}

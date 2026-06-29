@@ -1,0 +1,194 @@
+/* The Art of Time — an immersive, turning dial of light. */
+
+.art {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 40%, #14110d 0%, #0b0a09 60%, #060605 100%);
+  color: #f5f1ea;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+/* ── the dial ──────────────────────────────────────────────────────────── */
+.dialWrap {
+  position: relative;
+  width: min(88vmin, 880px);
+  height: min(88vmin, 880px);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 70px 150px -40px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(184, 151, 102, 0.18);
+}
+.bezel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 90deg at 50% 50%,
+    #6c5c41,
+    #cdb488,
+    #8a7757,
+    #efe0c4,
+    #7c6b4d,
+    #c7ad82,
+    #6c5c41
+  );
+}
+.dial {
+  position: absolute;
+  inset: 3.4%;
+  z-index: 1;
+  border-radius: 50%;
+  will-change: transform;
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(231, 222, 206, 0.07) 0deg,
+      rgba(231, 222, 206, 0.07) 0.55deg,
+      rgba(0, 0, 0, 0) 0.55deg,
+      rgba(0, 0, 0, 0) 3deg
+    ),
+    radial-gradient(circle at 50% 36%, rgba(184, 151, 102, 0.22), rgba(14, 13, 13, 0) 56%),
+    radial-gradient(circle at 50% 50%, #171410 0%, #0a0908 72%);
+  box-shadow: inset 0 0 0 1px rgba(184, 151, 102, 0.16),
+    inset 0 0 120px rgba(0, 0, 0, 0.7);
+}
+/* inner chapter ring + centre cap */
+.dial::after {
+  content: "";
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 151, 102, 0.22);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+.sheen {
+  position: absolute;
+  inset: -20%;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    42% 42% at 50% 50%,
+    rgba(255, 250, 238, 0.3) 0%,
+    rgba(255, 250, 238, 0) 70%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* ── type layers over the dial ─────────────────────────────────────────── */
+.intro {
+  position: absolute;
+  z-index: 4;
+  text-align: center;
+  padding: 0 24px;
+  will-change: transform, opacity, filter;
+}
+.eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 24px;
+  margin-left: 0.5em;
+}
+.bigTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 9vw, 7.5rem);
+  line-height: 0.96;
+  text-shadow: 0 4px 60px rgba(0, 0, 0, 0.6);
+}
+
+.movements {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+.movement {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 8vw;
+  will-change: transform, opacity, filter;
+}
+.mIndex {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  color: var(--red);
+  margin-bottom: 22px;
+}
+.mName {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  line-height: 0.98;
+  text-shadow: 0 6px 70px rgba(0, 0, 0, 0.7);
+}
+.mBody {
+  margin-top: 26px;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.7;
+  color: rgba(245, 241, 234, 0.82);
+  max-width: 42ch;
+}
+.mLink {
+  margin-top: 34px;
+}
+.mLink :global(.line-link) {
+  color: #f5f1ea;
+}
+
+/* reduced motion — unfold the experience into a calm, static gallery */
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    inset: auto;
+    display: block;
+    perspective: none;
+    padding-block: clamp(90px, 13vw, 180px);
+  }
+  .dialWrap {
+    margin: 0 auto clamp(50px, 8vw, 100px);
+    width: min(60vmin, 460px);
+    height: min(60vmin, 460px);
+  }
+  .intro {
+    position: relative;
+    z-index: 4;
+    margin-bottom: clamp(50px, 8vw, 100px);
+  }
+  .movements {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(50px, 8vw, 100px);
+  }
+  .movement {
+    position: relative;
+    inset: auto;
+  }
+}

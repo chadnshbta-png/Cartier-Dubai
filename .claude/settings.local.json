@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(sleep 6; echo \"=== dev log ===\"; cat /tmp/cartier-dev.log)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

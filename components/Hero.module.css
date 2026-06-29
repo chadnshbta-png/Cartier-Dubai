@@ -1,0 +1,138 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #0e0d0d;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* cinematic gradients for legibility at top & bottom */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.34) 0%,
+      rgba(0, 0, 0, 0) 22%,
+      rgba(0, 0, 0, 0) 70%,
+      rgba(0, 0, 0, 0.32) 100%
+    );
+}
+
+.stories {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--story-color, #f5f1ea);
+  transition: color 0.55s var(--ease-lux);
+  perspective: 1400px;
+}
+
+.story {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 1100px);
+  text-align: center;
+  transform-style: preserve-3d;
+}
+.center {
+  top: 50%;
+}
+.doorway {
+  top: 50%;
+}
+.bottom {
+  bottom: 13%;
+}
+
+.line {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: 0.005em;
+  line-height: 1.08;
+  opacity: 0;
+  will-change: opacity, transform, filter;
+}
+.center .line {
+  font-size: clamp(1.9rem, 4.6vw, 4.1rem);
+}
+.center .line + .line {
+  margin-top: 0.1em;
+}
+.doorway .line {
+  font-size: clamp(2rem, 5.4vw, 5rem);
+  font-style: italic;
+}
+.bottom .line {
+  font-size: clamp(1.5rem, 3.4vw, 3rem);
+}
+.bottom .line + .line {
+  margin-top: 0.08em;
+}
+
+/* a hairline accent under the doorway line */
+.center .lines,
+.bottom .lines,
+.doorway .lines {
+  display: inline-block;
+}
+
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--story-color, #f5f1ea);
+  transition: color 0.55s var(--ease-lux);
+  pointer-events: none;
+}
+.scrollHint span {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.scrollLine {
+  width: 1px;
+  height: 54px;
+  background: currentColor;
+  opacity: 0.5;
+  transform-origin: top;
+  overflow: hidden;
+  position: relative;
+}
+.scrollLine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: var(--story-color, #fff);
+  animation: drip 2.1s var(--ease-lux) infinite;
+}
+@keyframes drip {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(260%);
+  }
+}
