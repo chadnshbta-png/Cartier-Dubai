@@ -101,9 +101,22 @@
   text-shadow: 0 2px 26px rgba(0, 0, 0, 0.7);
 }
 @media (max-width: 640px) {
+  /* a slightly calmer resting title so its cinematic zoom stays in frame */
+  .headline {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+  .eyebrow {
+    margin-bottom: clamp(14px, 4vw, 22px);
+  }
+  /* the settled caption reads as a full-width editorial footnote */
   .caption {
-    right: clamp(28px, 13vw, 220px);
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(76px, 16vh, 150px);
     max-width: none;
+  }
+  .capBody {
+    font-size: clamp(1.1rem, 4.6vw, 1.45rem);
   }
 }
 

@@ -22,7 +22,22 @@
 }
 @media (max-width: 920px) {
   .header {
-    --header-pad-x: clamp(22px, 6vw, 48px);
+    --header-pad-x: clamp(20px, 5.4vw, 44px);
+    padding-top: clamp(16px, 4.4vw, 24px);
+    padding-bottom: clamp(16px, 4.4vw, 24px);
+    column-gap: 18px;
+  }
+  .header.condensed {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  /* a slimmer logo keeps the mobile bar quiet and uncrowded */
+  .logoLink {
+    width: clamp(94px, 27vw, 118px);
+  }
+  /* the glass pill hugs the bar a touch tighter on mobile */
+  .glass {
+    inset: 8px var(--header-pad-x);
   }
 }
 
@@ -59,6 +74,14 @@
 }
 .dark {
   --hc: #f3efe8;
+}
+/* while the drawer is open, logo + burger must read on the dark overlay,
+   regardless of the section theme beneath them */
+.menuOpen {
+  --hc: #f3efe8;
+}
+.menuOpen .glass {
+  opacity: 0;
 }
 
 .logoLink {
@@ -176,33 +199,133 @@
   transform: rotate(-45deg);
 }
 
-/* full-screen overlay menu */
+/* full-screen overlay menu — a luxury mobile drawer, not a list of links */
 .overlay {
   position: fixed;
   inset: 0;
   z-index: 850;
-  background: #0e0d0d;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #161311 0%, #0e0d0d 52%, #080707 100%);
   color: #f3efe8;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: var(--gutter);
-  gap: 8px;
+  /* sit clear of the fixed bar above and respect the home indicator below.
+     Longhands (not shorthand) + the globally-inherited --gutter, because
+     --header-pad-x is scoped to .header and would invalidate a shorthand here. */
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(92px, 22vw, 128px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(34px, 8vw, 52px));
+  padding-inline: var(--gutter);
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.8s var(--ease-lux);
+  transition: clip-path 0.85s var(--ease-lux);
+  overflow-y: auto;
 }
 .overlay.shown {
   clip-path: inset(0 0 0% 0);
 }
+
+/* small framing eyebrow at the top of the drawer */
+.overlayK {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--red);
+  /* reveals with the drawer */
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease-lux), transform 0.6s var(--ease-lux);
+  transition-delay: 0.12s;
+}
+
+.overlayNav {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(26px, 7vw, 46px);
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
 .overlayItem {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 5vw, 30px);
+  padding: clamp(13px, 3.4vw, 20px) 0;
+  border-bottom: 1px solid rgba(243, 239, 232, 0.12);
+  color: #f3efe8;
+  /* staggered reveal — each item rises a beat after the one above */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease-lux), transform 0.6s var(--ease-lux),
+    color 0.4s var(--ease-lux);
+}
+.overlayItem:first-child {
+  border-top: 1px solid rgba(243, 239, 232, 0.12);
+}
+.overlayNo {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  font-weight: 700;
+  color: rgba(243, 239, 232, 0.4);
+  min-width: 2.2em;
+  transition: color 0.4s var(--ease-lux);
+}
+.overlayLabel {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2.2rem, 8vw, 4.5rem);
-  line-height: 1.1;
-  color: #f3efe8;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  line-height: 1.05;
 }
-.overlayItem:hover {
+.overlayItem:active .overlayLabel,
+.overlayItem:hover .overlayLabel {
   color: var(--red);
+}
+.overlayItem:active .overlayNo,
+.overlayItem:hover .overlayNo {
+  color: var(--red);
+}
+
+/* footer of the drawer — the appointment invitation + address */
+.overlayFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 4vw, 26px);
+  margin-top: clamp(34px, 9vw, 60px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease-lux), transform 0.6s var(--ease-lux);
+}
+.overlayFoot :global(.btn-ghost) {
+  color: #f3efe8;
+  border-color: rgba(243, 239, 232, 0.32);
+  width: 100%;
+  text-align: center;
+}
+.overlayFoot :global(.btn-ghost)::before {
+  background: #f3efe8;
+}
+.overlayFoot :global(.btn-ghost):hover {
+  color: #0e0d0d;
+  border-color: #f3efe8;
+}
+.overlayContact {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 232, 0.45);
+}
+
+/* once shown, the drawer's contents rise in sequence */
+.overlay.shown .overlayK,
+.overlay.shown .overlayItem,
+.overlay.shown .overlayFoot {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.16s + var(--i, 0) * 0.07s);
+}
+.overlay.shown .overlayK {
+  transition-delay: 0.12s;
 }

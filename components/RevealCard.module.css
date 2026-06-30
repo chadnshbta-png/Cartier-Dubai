@@ -15,7 +15,8 @@
   transition: transform 0.9s var(--ease-lux), box-shadow 0.9s var(--ease-lux),
     border-color 0.9s var(--ease-lux);
 }
-.card:hover .frame {
+.card:hover .frame,
+.card.inView .frame {
   transform: translateY(-8px);
   box-shadow: 0 38px 70px -42px rgba(29, 28, 28, 0.45);
   border-color: var(--line);
@@ -33,7 +34,8 @@
   transform: scale(1.14);
   transition: transform 1.3s var(--ease-lux);
 }
-.card:hover .reveal img {
+.card:hover .reveal img,
+.card.inView .reveal img {
   transform: scale(1);
 }
 
@@ -53,12 +55,14 @@
   object-fit: cover;
   transition: transform 1.2s var(--ease-lux);
 }
-.card:hover .front {
+.card:hover .front,
+.card.inView .front {
   clip-path: inset(0 0 100% 0);
   transform: scale(1.03);
   filter: brightness(0.96);
 }
-.card:hover .front img {
+.card:hover .front img,
+.card.inView .front img {
   transform: scale(1.06);
 }
 
@@ -75,7 +79,8 @@
   pointer-events: none;
   z-index: 3;
 }
-.card:hover .seam {
+.card:hover .seam,
+.card.inView .seam {
   top: 0;
   opacity: 0.9;
 }
@@ -113,7 +118,8 @@
   transform: translateY(8px);
   transition: opacity 0.6s var(--ease-lux), transform 0.6s var(--ease-lux);
 }
-.card:hover .view {
+.card:hover .view,
+.card.inView .view {
   opacity: 1;
   transform: none;
 }
@@ -163,6 +169,7 @@
   margin-top: 10px;
   transition: width 0.7s var(--ease-lux);
 }
-.card:hover .underline {
+.card:hover .underline,
+.card.inView .underline {
   width: 46px;
 }

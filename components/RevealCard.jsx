@@ -1,10 +1,30 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import styles from "./RevealCard.module.css";
 
 export default function RevealCard({ item, index }) {
+  const cardRef = useRef(null);
+
+  // Touch devices have no hover, so the cinematic lifestyle reveal would never
+  // play. On those devices only, drive the same reveal from scroll: a card
+  // "wears" its lifestyle shot as it passes through the centre of the viewport.
+  // Desktop (hover-capable) is never touched — it keeps its hover interaction.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || typeof window === "undefined") return;
+    if (!window.matchMedia("(hover: none)").matches) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => el.classList.toggle(styles.inView, entry.isIntersecting),
+      { rootMargin: "-38% 0px -38% 0px", threshold: 0 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <article className={styles.card} data-reveal>
+    <article className={styles.card} data-reveal ref={cardRef}>
       <div className={styles.frame}>
         <div className={styles.reveal}>
           <img src={item.reveal} alt="" loading="lazy" decoding="async" />

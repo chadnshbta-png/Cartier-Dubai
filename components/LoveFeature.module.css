@@ -64,3 +64,35 @@
 .cta :global(.line-link) {
   color: #f5f1ea;
 }
+
+/* ── Mobile: anchor the copy as an editorial caption with a true bottom
+   scrim so the type reads cleanly over the bright bracelet imagery ─────── */
+@media (max-width: 768px) {
+  .feature {
+    align-items: flex-end;
+    min-height: 100svh;
+    padding-bottom: clamp(56px, 16vw, 96px);
+  }
+  .scrim {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.5) 30%,
+      rgba(0, 0, 0, 0.12) 58%,
+      rgba(0, 0, 0, 0) 80%
+    );
+  }
+  .inner {
+    max-width: 100%;
+  }
+  .eyebrow {
+    margin-bottom: 18px;
+  }
+  .body {
+    margin-top: 22px;
+    max-width: 34ch;
+  }
+  .cta {
+    margin-top: 30px;
+  }
+}

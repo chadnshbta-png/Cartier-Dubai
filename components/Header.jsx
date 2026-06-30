@@ -25,6 +25,26 @@ export default function Header({ entered }) {
     });
   }, [entered]);
 
+  // mobile menu: lock the page beneath the overlay (stop Lenis + body), and
+  // allow Escape to close. Touch-only concern — desktop never opens the menu.
+  useEffect(() => {
+    if (menu) {
+      if (lenis) lenis.stop();
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+      if (lenis && document.documentElement.getAttribute("data-entered") === "true") {
+        lenis.start();
+      }
+    }
+    const onKey = (e) => e.key === "Escape" && setMenu(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menu, lenis]);
+
   // condensed (glass) state + per-section theme switching.
   // Deterministic probe: read whichever [data-htheme] section sits under the
   // header band each frame — immune to ScrollTrigger toggle ordering / pins.
@@ -61,6 +81,9 @@ export default function Header({ entered }) {
   function go(e, href) {
     e.preventDefault();
     setMenu(false);
+    // the menu-open lock stops Lenis; resume it now so the smooth scroll below
+    // actually runs (Lenis ignores scrollTo while stopped). Idempotent on desktop.
+    if (lenis) lenis.start();
     if (href === "#top") {
       if (lenis) lenis.scrollTo(0, { duration: 1.4 });
       else window.scrollTo({ top: 0, behavior: "smooth" });
@@ -77,7 +100,7 @@ export default function Header({ entered }) {
       <header
         className={`${styles.header} ${styles[theme]} ${
           condensed ? styles.condensed : ""
-        }`}
+        } ${menu ? styles.menuOpen : ""}`}
       >
         <span className={styles.glass} aria-hidden />
 
@@ -124,17 +147,44 @@ export default function Header({ entered }) {
         </div>
       </header>
 
-      <div className={`${styles.overlay} ${menu ? styles.shown : ""}`}>
-        {NAV.map((n) => (
-          <a
-            key={n.href}
-            href={n.href}
-            className={styles.overlayItem}
-            onClick={(e) => go(e, n.href)}
+      <div
+        className={`${styles.overlay} ${menu ? styles.shown : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!menu}
+      >
+        <span className={styles.overlayK}>Maison Cartier — Dubai</span>
+
+        <nav className={styles.overlayNav}>
+          {NAV.map((n, i) => (
+            <a
+              key={n.href}
+              href={n.href}
+              className={styles.overlayItem}
+              style={{ "--i": i }}
+              onClick={(e) => go(e, n.href)}
+              tabIndex={menu ? 0 : -1}
+            >
+              <span className={styles.overlayNo}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.overlayLabel}>{n.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        <div className={styles.overlayFoot} style={{ "--i": NAV.length }}>
+          <button
+            className="btn-ghost"
+            onClick={(e) => go(e, "#appointment")}
+            tabIndex={menu ? 0 : -1}
           >
-            {n.label}
-          </a>
-        ))}
+            <span>Book an Appointment</span>
+          </button>
+          <span className={styles.overlayContact}>
+            The Dubai Mall — Fashion Avenue
+          </span>
+        </div>
       </div>
     </>
   );

@@ -66,3 +66,17 @@
   opacity: 0;
   will-change: opacity, transform;
 }
+
+/* Mobile: ease the eyebrow's tracking so the long French line sits cleanly,
+   and give the copy a touch more side air. CSS only — the scroll-driven frame
+   sequence and its JS-set opacity/transform are untouched. */
+@media (max-width: 560px) {
+  .overlay {
+    padding: 0 30px;
+  }
+  .eyebrow {
+    letter-spacing: 0.26em;
+    margin-bottom: 20px;
+    max-width: 22ch;
+  }
+}

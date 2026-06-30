@@ -311,3 +311,48 @@ p {
     transform: scaleX(1) !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE LAYER — additive refinements for phones/tablets.
+   Everything above (the desktop system) is untouched; these rules only take
+   effect at small widths / on touch pointers.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* tighten the page edge so content has more room without crowding it */
+  :root {
+    --gutter: clamp(22px, 6.4vw, 40px);
+  }
+
+  /* a quieter, more even vertical rhythm between sections on small screens */
+  .section {
+    padding-block: clamp(72px, 17vw, 120px);
+  }
+
+  /* keep long display lines from breaking into lonely orphan words */
+  .display-xl,
+  .display-lg,
+  .display-md {
+    text-wrap: balance;
+  }
+  .lede {
+    text-wrap: pretty;
+    line-height: 1.65;
+  }
+
+  /* eyebrows: ease the tracking a hair so they don't wrap awkwardly */
+  .eyebrow {
+    letter-spacing: 0.34em;
+  }
+}
+
+/* Touch pointers: comfortable, finger-sized targets for the thin link/button
+   atoms — applies on phones/tablets only, never on a hover-capable desktop. */
+@media (hover: none) and (pointer: coarse) {
+  .line-link {
+    min-height: 44px;
+    align-items: center;
+  }
+  .btn-ghost {
+    min-height: 48px;
+  }
+}
